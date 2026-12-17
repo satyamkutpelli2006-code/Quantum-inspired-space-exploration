@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumVerse - Presentation & Viva Defense Script</title>
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #121826;
+    --bg-card: #182234;
+    --accent-cyan: #00e5ff;
+    --accent-gold: #ffd600;
+    --accent-green: #00e676;
+    --accent-red: #ff5252;
+    --accent-purple: #c77dff;
+    --text-primary: #f0f4fc;
+    --text-secondary: #94a3b8;
+    --border: #24324a;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 24px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #101c33 0%, #1e293b 100%);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0, 229, 255, 0.15);
+  }
+  h1 { margin: 0 0 10px 0; color: var(--accent-cyan); font-size: 28px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(0, 229, 255, 0.15);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    margin: 4px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin: 0;
+  }
+  .speech-box {
+    background: rgba(0, 229, 255, 0.08);
+    border-left: 4px solid var(--accent-cyan);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 15px;
+    color: #e2e8f0;
+  }
+  .speech-label {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .action-box {
+    background: rgba(255, 214, 0, 0.08);
+    border-left: 4px solid var(--accent-gold);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0;
+    font-size: 14px;
+    color: #fef08a;
+  }
+  .hindi-tip {
+    background: rgba(0, 230, 118, 0.08);
+    border-left: 4px solid var(--accent-green);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #a7f3d0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #0f172a;
+    color: var(--accent-cyan);
+  }
+  tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .code-tag {
+    background: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: var(--accent-cyan);
+    border: 1px solid #1e293b;
+  }
+  .qa-card {
+    background: #111a2e;
+    border: 1px solid #233554;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .question {
+    font-weight: bold;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .answer {
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+  .print-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--accent-cyan);
+    color: #000;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+  }
+  @media print {
+    @page {
+      margin: 12mm;
+      size: A4;
+    }
+    body {
+      background-color: #0a0e17 !important;
+      color: #f0f4fc !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-btn {
+      display: none !important;
+    }
+    .card, .qa-card, .action-box, .speech-box, .hindi-tip, tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    header {
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>🚀 QUANTUMVERSE — PRESENTATION & VIVA GUIDE</h1>
+    <div style="color: var(--text-secondary); margin-bottom: 12px;">3D AI/ML & Quantum-Simulated Space Exploration and Survival System</div>
+    <div>
+      <span class="badge">Unity 6 LTS (URP)</span>
+      <span class="badge">Random Forest (8 Features)</span>
+      <span class="badge">Isolation Forest (Unsupervised)</span>
+      <span class="badge">Quantum Shannon Entropy</span>
+      <span class="badge">5-Level Progressive Campaign</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">1. Opening Pitch (Pehle 60 Seconds - English Speech)</span>
+    </div>
+    <div class="speech-box">
+      <div class="speech-label">🗣️ What You Speak to Sir:</div>
+      "Good morning Sir. Today I am presenting my project, <b>QuantumVerse</b> — an advanced 3D space exploration and survival system built using <b>Unity 6 LTS</b> on the <b>Universal Render Pipeline (URP)</b>.<br><br>
+      Unlike conventional games that rely on hardcoded script events, QuantumVerse introduces an <b>intelligent planetary ecosystem</b> powered by real Machine Learning models and a Quantum Superposition engine:<br>
+      1. An <b>8-Feature Random Forest Classifier</b> predicts alien biomes from environmental sensor telemetry.<br>
+      2. An unsupervised <b>Isolation Forest Anomaly Detector</b> detects hazardous radiation and atmospheric spikes in real time.<br>
+      3. It integrates <b>Quantum Probability & Shannon Information Entropy</b>, where unobserved biomes exist in superposition and physically collapse upon player observation.<br>
+      4. All of this is wrapped into a <b>5-Level progressive space campaign</b> featuring cinematic shuttle entry, spacesuit survival telemetry, modular weapons, and an Apex Multi-Phase Boss encounter."
+    </div>
+    <div class="hindi-tip">
+      💡 <b>Hindi Tip:</b> Sir ke samne confident hokar eye-contact banayein. Starting ke is 1 minute se Sir ko clear ho jayega ki yeh koi basic template nahi, balki authentic ML aur Quantum physics par based project hai.
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">2. Live Gameplay Walkthrough (Screen Par Dikhate Hue)</span>
+    </div>
+
+    <div class="action-box">
+      <b>Step 1: Spaceship Landing</b><br>
+      • <i>Screen Action:</i> Press Play in Unity. Shuttle smoothly descends and lands on the pad.<br>
+      • <i>What to Speak:</i> "Sir, as the game begins, notice the expedition shuttle executing an atmospheric descent with thruster flares, ease-out curve, and hydraulic gear compression. The astronaut disembarks facing outward into the valley."
+    </div>
+
+    <div class="action-box">
+      <b>Step 2: Sci-Fi Glassmorphic HUD</b><br>
+      • <i>Screen Action:</i> Point to the 4 corners of the screen.<br>
+      • <i>What to Speak:</i> "On screen, we have a unified, zero-clutter sci-fi HUD: Top-center displays the 5-Level sequential campaign ribbon. Top-left tracks the active directive. Bottom-left shows EVA spacesuit vitals (Health, Oxygen, Food, Energy) with automated re-oxygenation in the Safe Zone. Bottom-right tracks our tactical munitions."
+    </div>
+
+    <div class="action-box">
+      <b>Step 3: Level 1 Objective (Food Pickups)</b><br>
+      • <i>Screen Action:</i> Walk to 3 Alien Fruits and collect them.<br>
+      • <i>What to Speak:</i> "In Level 1, the player collects planetary sustenance. Notice how the trigger colliders register the pickup and smoothly update our progress bar."
+    </div>
+
+    <div class="action-box">
+      <b>Step 4: Real AI/ML Scanner ([F] Key)</b><br>
+      • <i>Screen Action:</i> Press <code>[F]</code> key. Holographic diagnostics open in top-right.<br>
+      • <i>What to Speak:</i> "When I press [F], onboard sensors sweep the terrain across 8 dimensions: Temperature, Gravity, Radiation, Energy, Pressure, Humidity, Magnetic Flux, and Seismic Activity. Our <b>Random Forest Classifier</b> calculates class probabilities with confidence metrics, while our <b>Isolation Forest</b> computes an anomaly score against calibrated baseline thresholds."
+    </div>
+
+    <div class="action-box">
+      <b>Step 5: Quantum Superposition & Collapse ([C] Key)</b><br>
+      • <i>Screen Action:</i> Point to Shannon Entropy reading, then press <code>[C]</code> key.<br>
+      • <i>What to Speak:</i> "Notice the Shannon Entropy in bits. Prior to observation, the biome exists in a 4-state superposition. When I press [C], the observer interaction collapses the wavefunction, locking the eigenstate into reality and dropping entropy to zero."
+    </div>
+
+    <div class="action-box">
+      <b>Step 6: Weapon Arsenal Switch</b><br>
+      • <i>Screen Action:</i> Press keys <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>.<br>
+      • <i>What to Speak:</i> "The astronaut can switch between 5 functional weapons: Standard Energy Gun, Rapid Plasma Rifle, Cryo Blaster, Railgun, and Quantum Cannon."
+    </div>
+
+    <div class="action-box">
+      <b>Step 7: 5-Level Campaign Progression</b><br>
+      • <i>Screen Action:</i> Return to landing pad to show warp transition.<br>
+      • <i>What to Speak:</i> "The game progresses automatically across 5 levels: Exploration, Crystal Defense, Cryogenic Recon, Hazardous Alien Ruins (guarded by a 110 HP Ravager), culminating in Level 5: Final Boss Battle against the <b>Dread Leviathan</b> (600 HP) featuring a 3-Phase Finite State Machine."
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">3. The 4 Technical Pillars</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Pillar</th>
+          <th>Technology</th>
+          <th>Implementation Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Engine & Graphics</b></td>
+          <td>Unity 6 LTS + URP</td>
+          <td>Custom runtime URP Lit shaders (albedo, smoothness, metallic, emission), dynamic fog, cinematic ease-out camera tracking.</td>
+        </tr>
+        <tr>
+          <td><b>2. Machine Learning</b></td>
+          <td>Scikit-Learn & C#</td>
+          <td>8-Feature Random Forest (20 trees) + Unsupervised Isolation Forest (15 trees) ported directly to C# for zero-latency 60 FPS in-game inference.</td>
+        </tr>
+        <tr>
+          <td><b>3. Quantum Engine</b></td>
+          <td>Probability & Entropy</td>
+          <td>Vector state |Ψ⟩, real-time Shannon Entropy H(X) = -Σ p log2(p), and Bayesian wavefunction collapse upon observation.</td>
+        </tr>
+        <tr>
+          <td><b>4. Campaign & AI</b></td>
+          <td>FSM & Progression</td>
+          <td>5 sequential levels with automated saving, 110 HP Ravager guardian, and 600 HP Dread Leviathan with 3-phase AI (Ranged, Minions, Enraged Frenzy).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">4. Top 10 Expected Viva Questions & Model Answers</span>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">Q1: Is the Machine Learning real or just hardcoded if-else statements?</div>
+      <div class="answer"><b>Answer:</b> "Sir, it is completely authentic Machine Learning. In our <code>ml_core/</code> folder, we trained Random Forest and Isolation Forest models in Python using Scikit-Learn on multi-dimensional sensor data. We then exported the decision tree graph topologies, splitting features, thresholds, and node weights into serializable C# classes (<code>RandomForestBiomeClassifier.cs</code> and <code>IsolationForestAnomalyDetector.cs</code>). During runtime, Unity performs true decision-tree traversals with zero frame lag."</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">Q2: What is Isolation Forest and why did you use it?</div>
+      <div class="answer"><b>Answer:</b> "Sir, Isolation Forest is an unsupervised algorithm specifically designed for anomaly detection. Anomalies are 'few and different', so they isolate closer to the root of a tree. It calculates the average path length E(h(x)) to produce an anomaly score s ∈ [0, 1]. We used it because in deep space exploration, you cannot pre-label unknown alien hazards."</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">Q3: What is Shannon Entropy and why calculate it in the game?</div>
+      <div class="answer"><b>Answer:</b> "Sir, Shannon Entropy H(X) = -Σ p log2(p) measures information uncertainty. When 4 biomes are in equal superposition, entropy is maximum (2.000 bits). As the player sweeps the planet, observation evidence updates the probabilities, reducing entropy until wavefunction collapse locks it to 0.000 bits."</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">Q4: How did you fix the UI clutter and overlapping text?</div>
+      <div class="answer"><b>Answer:</b> "Sir, we created a single master HUD in <code>QuantumVerseMasterHUD.cs</code> and implemented <code>DisableLegacyCanvasHUDs()</code> to shut down old conflicting canvases. Furthermore, the AI sensor suite stays collapsed as a sleek 36px status pill and only expands when [F] or [T] is pressed."</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">Q5: How does the Boss AI work?</div>
+      <div class="answer"><b>Answer:</b> "Sir, the Dread Leviathan has 600 HP and a 3-Phase Finite State Machine. Phase 1 (100%-66% HP) does ranged energy bombardments. Phase 2 (66%-33% HP) spawns minion swarms and shockwave dashes. Phase 3 (&lt;33% HP) enters an Enraged Frenzy state with halved cooldowns and red kinetic aura."</div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">5. Code Cheat-Sheet (Sir Kahe "Code Dikhao")</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>File Path to Open</th>
+          <th>Specific Method / Logic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Random Forest ML</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Scripts/ML/RandomForestBiomeClassifier.cs</span></td>
+          <td><code>PredictBiome()</code> &amp; tree traversal loop</td>
+        </tr>
+        <tr>
+          <td>Isolation Forest ML</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Scripts/ML/IsolationForestAnomalyDetector.cs</span></td>
+          <td><code>DetectAnomaly()</code> &amp; <code>PathLength()</code></td>
+        </tr>
+        <tr>
+          <td>Quantum Entropy</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Scripts/Quantum/QuantumProbabilityState.cs</span></td>
+          <td><code>CalculateEntropy()</code> &amp; <code>CollapseState()</code></td>
+        </tr>
+        <tr>
+          <td>Spaceship Landing</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Exploration/OrbitalShuttleLauncher.cs</span></td>
+          <td><code>PlaySpaceshipLandingIntroSequence()</code></td>
+        </tr>
+        <tr>
+          <td>Master UI / HUD</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Scripts/UI/QuantumVerseMasterHUD.cs</span></td>
+          <td><code>DrawTopLevelProgressionBar()</code> &amp; <code>DrawSurvivalHUD()</code></td>
+        </tr>
+        <tr>
+          <td>Boss 3-Phase AI</td>
+          <td><span class="code-tag">Assets/QuantumVerse/Scripts/Gameplay/AlienBoss.cs</span></td>
+          <td>Phase checks at 66% &amp; 33% HP in <code>Update()</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">6. Closing Statement (Ending Speech)</span>
+    </div>
+    <div class="speech-box">
+      <div class="speech-label">🗣️ Concluding Speech:</div>
+      "To conclude Sir, <b>QuantumVerse</b> bridges the gap between scientific machine learning models, quantum probability concepts, and interactive 3D game engineering. It demonstrates that advanced algorithms can directly enhance gameplay depth, procedural variety, and player immersion rather than being just theoretical concepts.<br><br>
+      Thank you very much for your time Sir. I am ready to answer any questions or walk through specific parts of the codebase."
+    </div>
+  </div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+</body>
+</html>
+

@@ -1,0 +1,8 @@
+Agent,Success Rate (%),Avg Reward,Std Reward,Avg Steps,Avg Energy (MJ),Final Entropy (bits)
+Proximal Policy Opt (PPO),61.0,23.88,25.55,2.0,2.2,0.84
+Deep Q-Network (DQN),88.5,43.09,15.94,3.26,6.53,0.155
+Tabular Q-Learning,88.8,40.12,15.93,4.75,10.48,0.142
+Greedy Bayesian InfoGain,88.4,42.96,16.18,3.42,6.85,0.149
+Scan-All Heuristic,87.2,41.04,15.96,5.0,10.5,0.143
+Single-Sensor (Bio) Heuristic,59.6,21.88,23.46,2.0,3.5,0.93
+Random Exploration,52.4,16.16,26.67,4.22,8.92,0.717
